@@ -67,6 +67,20 @@ No installs. No accounts. Just vibes.
 | JPEG | Easy sharing |
 | WEBP | Compressed, web-optimized |
 
+### 🎄 Mistletoe Christmas Photobooth (Seasonal Edition)
+A separate seasonal mode, opened from the layout picker. The classic booth is unchanged.
+- **8-pose challenge**: a 3-2-1 countdown with a pose prompt for each shot, shutter flash, and progress from 1/8 to 8/8
+- **Music-synced countdown**: optional Jingle Bells played with the Web Audio API (no audio files); each count and the shutter land on the beat
+- **Contact sheet**: retake, replace (upload) or remove any single frame, or upload up to 8 photos instead of using the camera
+- **Front/rear camera switching** where the device supports it, with fallbacks when permission is denied or no camera is found
+- **Two four-cut strips**: Strip 1 uses photos 1–4 and Strip 2 uses photos 5–8
+- **Film filters**: Original, Cozy Golden, Snowy Glow, Classic B&W and Retro Velvet, with adjustable strength. Filters are applied to copies, so the original photos are never changed
+- **Frames**: Classic Noel, Red Velvet, Pine Forest, First Kiss, Snowglobe Silver and Gingerbread, plus a custom strip background colour
+- **Decorations** you can drag, resize and rotate (Fabric.js): mistletoe, velvet bows, golden stars, snowflakes, bells, hearts, wreaths and candy canes
+- **Personalization**: names, a handwritten-style message (with preset messages), a caption per strip, a date stamp, a choice of fonts, and Classic, Ribbon or Postmark footers
+- **PNG exports**: each strip on its own (1200×3600), both strips side by side (2400×3600), a 9:16 Christmas story (1440×2560) and a 1:1 collage (2400×2400)
+- All processing happens in the browser; photos are never uploaded
+
 ### 📱 Responsive by Default
 - Mobile-friendly interface with full touch support
 - Sticker dragging and canvas editing work on touch devices
@@ -107,6 +121,16 @@ FilmFare/
     │   ├── audioManager.js        # Sound effects manager
     │   ├── layoutConfig.js        # Layout definitions and config
     │   └── stickerStore.js        # Sticker registry and state
+    ├── mistletoe/                 # Seasonal Mistletoe Christmas photobooth
+    │   ├── MistletoeBooth.jsx     # Mode shell: originals, design state, music lifecycle
+    │   ├── MistletoeCapture.jsx   # Mirror camera, 8-pose challenge, contact sheet, uploads
+    │   ├── MistletoeStudio.jsx    # Frames, filters, decor, words, export panel
+    │   ├── StripEditor.jsx        # Fabric.js decoration layer per strip
+    │   ├── renderer.js            # Canvas renderer for strips, story and collage exports
+    │   ├── filters.js             # Pixel film filters
+    │   ├── decorations.js         # Vector (SVG) decoration library
+    │   ├── christmasMusic.js      # Web Audio sequencer + beat clock
+    │   └── config.js              # Themes, poses, fonts, presets, export formats
     ├── App.jsx
     └── main.jsx
 ```

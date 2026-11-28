@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Shade&family=Caveat:wght@400;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Outfit:wght@300;400;600;700&family=Pacifico&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bungee&family=Bungee+Shade&family=Caveat:wght@400;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Great+Vibes&family=Mountains+of+Christmas:wght@400;700&family=Outfit:wght@300;400;600;700&family=Pacifico&family=Playfair+Display:wght@700&display=swap');
 
 :root {
   --color-wood-dark: #1e0b02;
@@ -669,6 +669,8 @@ html, body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  overflow: clip; /* 100vh curtains overflow this box; clip stops focus/scrollIntoView from shifting the screen */
+  min-height: 0; /* clip is not a scroll container, so restore the flex shrink that hidden provided */
   position: relative;
   width: 100%;
 }

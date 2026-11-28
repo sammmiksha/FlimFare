@@ -1,8 +1,9 @@
 import React from 'react';
 import { audioManager } from '../utils/audioManager';
 import { LAYOUTS } from '../utils/layoutConfig';
+import { decorationUrl } from '../mistletoe/decorations';
 
-const LayoutPicker = ({ onSelectLayout }) => {
+const LayoutPicker = ({ onSelectLayout, onOpenMistletoe }) => {
   const handleSelect = (layoutId) => {
     // Unlock iOS Safari Web Audio API context on first user tap
     audioManager.init();
@@ -64,6 +65,17 @@ const LayoutPicker = ({ onSelectLayout }) => {
         <h2>Enter the Booth</h2>
         <p>Choose your retro template layout to begin. All processing happens 100% privately in your browser.</p>
       </div>
+
+      <button type="button" className="mt-entry-card" onClick={onOpenMistletoe}>
+        <img src={decorationUrl('mistletoe')} alt="" />
+        <span className="mt-entry-text">
+          <span className="mt-entry-badge">Seasonal Edition</span>
+          <span className="mt-entry-title">Mistletoe Christmas Photobooth</span>
+          <span className="mt-entry-desc">
+            8-pose challenge, music-synced countdown, festive film filters and two four-cut strips.
+          </span>
+        </span>
+      </button>
 
       <div className="picker-options">
         {Object.keys(LAYOUTS).map((layoutId) => {

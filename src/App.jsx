@@ -5,11 +5,12 @@ import LayoutPicker from './components/LayoutPicker';
 import CameraCapture from './components/CameraCapture';
 import EditorStudio from './components/EditorStudio';
 import LoadingExport from './components/LoadingExport';
+import MistletoeBooth from './mistletoe/MistletoeBooth';
 import { audioManager } from './utils/audioManager';
 import './App.css';
 
 function App() {
-  const [flowState, setFlowState] = useState('LANDING'); // LANDING, PICK_LAYOUT, CAPTURE, EDIT, EXPORT
+  const [flowState, setFlowState] = useState('LANDING'); // LANDING, PICK_LAYOUT, CAPTURE, EDIT, EXPORT, MISTLETOE
   const [selectedLayout, setSelectedLayout] = useState('single'); // single, strip
   const [snappedPhotos, setSnappedPhotos] = useState([]);
   const [printUrl, setPrintUrl] = useState('');
@@ -60,7 +61,14 @@ function App() {
       <div style={styles.mainStage}>
         <CurtainWrapper isOpen={flowState !== 'LANDING'} onEnter={handleEnterBooth}>
           {flowState === 'PICK_LAYOUT' && (
-            <LayoutPicker onSelectLayout={handleSelectLayout} />
+            <LayoutPicker
+              onSelectLayout={handleSelectLayout}
+              onOpenMistletoe={() => setFlowState('MISTLETOE')}
+            />
+          )}
+
+          {flowState === 'MISTLETOE' && (
+            <MistletoeBooth onExit={handleBackToPicker} />
           )}
 
           {flowState === 'CAPTURE' && (
